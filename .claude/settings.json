@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(npm create vite@latest . -- --template react)",
+      "PowerShell(npm create vite@latest _scaffold_tmp -- --template react)",
+      "PowerShell(Get-ChildItem -Path \"_scaffold_tmp\" -Force | ForEach-Object { Move-Item -Path $_.FullName -Destination \".\" -Force }; Remove-Item \"_scaffold_tmp\" -Recurse -Force; Get-ChildItem -Force | Select-Object Name)",
+      "PowerShell(npm install)",
+      "PowerShell(npm run dev)",
+      "PowerShell(chromium-cli --session dashvirtus)",
+      "PowerShell(try { $r = Invoke-WebRequest -Uri \"http://localhost:5173/\" -UseBasicParsing -TimeoutSec 5; \"Status: $\\($r.StatusCode\\)\"; $r.Content.Substring\\(0, [Math]::Min\\(500, $r.Content.Length\\)\\) } catch { \"ERRO: $\\($_.Exception.Message\\)\" })",
+      "PowerShell(npm run lint)",
+      "PowerShell(Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.InterfaceAlias -notmatch 'Loopback' -and $_.IPAddress -notmatch '^169\\\\.254' } | Select-Object InterfaceAlias, IPAddress, PrefixOrigin | Format-Table -AutoSize)",
+      "PowerShell(Get-NetTCPConnection -LocalPort 5173 -State Listen -ErrorAction SilentlyContinue)",
+      "PowerShell(npm run dev -- --host)",
+      "PowerShell(Get-NetTCPConnection -LocalPort 5173 -State Listen | Select-Object LocalAddress, LocalPort; Write-Host \"---FIREWALL---\"; Get-NetFirewallRule -Direction Inbound -Enabled True | Where-Object { $_.DisplayName -match 'node|vite' } | Select-Object DisplayName, Action)",
+      "PowerShell(Get-NetFirewallRule -Direction Inbound -Enabled True | Where-Object { $_.DisplayName -match 'node' } | ForEach-Object { $_.DisplayName + ' -> ' + $_.Action })",
+      "PowerShell(Remove-Item \"c:\\\\Users\\\\PICHAU\\\\dashboard-virtus\\\\Dash Virtus\\\\src\\\\Login.jsx\" -Confirm:$false)",
+      "PowerShell(Remove-Item \"c:\\\\Users\\\\PICHAU\\\\dashboard-virtus\\\\Dash Virtus\\\\src\\\\auth.js\" -Confirm:$false)"
+    ]
+  }
+}
